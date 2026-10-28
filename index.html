@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeviConnect | Kottekave Bhagavathy Temple,karimpuzha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="DeviConnect home">
+      <span class="brand-icon">ॐ</span>
+      <span><strong>DeviConnect</strong><small>Kottekave Bhagavathy Temple</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#vazhipadu">Vazhipadu</a>
+      <a href="#announcements">Announcements</a>
+      <a href="#booking">Book Now</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="eyebrow">KOTTEKAVE BHAGAVATHY TEMPLE · KARIMPUZHA</span>
+        <h1>Devotion, made<br><em>simple.</em></h1>
+        <p>Explore vazhipadus, submit a booking request, and stay updated with temple announcements in one place.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#vazhipadu">Explore Vazhipadu</a>
+          <a class="btn btn-outline" href="#announcements">Temple Updates</a>
+        </div>
+      </div>
+      <div class="hero-note"><span>✦</span> Faith • Tradition • Community</div>
+    </section>
+
+    <section class="welcome section-wrap">
+      <div class="section-kicker">WELCOME TO DEVICONNECT</div>
+      <h2>A convenient way to stay connected</h2>
+      <p class="section-intro">Find offering details, send your booking request, and view important temple notices without needing to visit the counter just to get information.</p>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">❋</span><h3>Browse Vazhipadus</h3><p>View offerings and their displayed charges before making a request.</p></article>
+        <article class="feature-card"><span class="feature-icon">✉</span><h3>Booking Request</h3><p>Enter devotee and offering details in a simple online form.</p></article>
+        <article class="feature-card"><span class="feature-icon">✦</span><h3>Temple Announcements</h3><p>See sample notices for festivals, special poojas, and timing updates.</p></article>
+      </div>
+    </section>
+
+    <section class="offerings section-wrap" id="vazhipadu">
+      <div class="section-heading">
+        <div><div class="section-kicker">OFFERINGS & PRAYERS</div><h2>Vazhipadu offerings</h2></div>
+        <p>Select an offering to start your booking request.</p>
+      </div>
+      <div class="offering-grid" id="offeringGrid"></div>
+      <p class="fine-print">Demonstration prices only. Confirm actual offerings, availability, and charges with the temple.</p>
+    </section>
+
+    <section class="booking-section" id="booking">
+      <div class="booking-layout section-wrap">
+        <div class="booking-copy">
+          <div class="section-kicker">YOUR DEVOTION, YOUR DETAILS</div>
+          <h2>Make a vazhipadu request</h2>
+          <p>Fill in the details below. In this frontend demo, the request is saved only in this browser and is not sent to the temple.</p>
+          <div class="booking-tip"><span>✓</span><div><strong>Simple and convenient</strong><p>Choose an offering, enter your details, and review your request.</p></div></div>
+        </div>
+        <form id="bookingForm" class="booking-form">
+          <div class="form-title"><h3>Booking details</h3><span>All fields marked * are required</span></div>
+          <label for="devoteeName">Devotee name *</label>
+          <input id="devoteeName" name="devoteeName" type="text" placeholder="Enter full name" required maxlength="80">
+          <div class="form-row">
+            <div><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit number" required></div>
+            <div><label for="bookingDate">Preferred date *</label><input id="bookingDate" name="bookingDate" type="date" required></div>
+          </div>
+          <label for="offeringSelect">Choose vazhipadu *</label>
+          <select id="offeringSelect" name="offering" required><option value="">Select an offering</option></select>
+          <label for="quantity">Quantity *</label>
+          <input id="quantity" name="quantity" type="number" min="1" max="20" value="1" required>
+          <label for="notes">Additional notes (optional)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Any additional information"></textarea>
+          <div class="price-line"><span>Estimated total</span><strong id="estimatedTotal">₹0</strong></div>
+          <button class="btn btn-primary full-width" type="submit">Save Demo Booking Request</button>
+          <p class="form-message" id="bookingMessage" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="announcements section-wrap" id="announcements">
+      <div class="section-heading">
+        <div><div class="section-kicker">STAY INFORMED</div><h2>Temple announcements</h2></div>
+        <p>Important notices and community updates.</p>
+      </div>
+      <div id="announcementList" class="announcement-list"></div>
+      <div class="admin-panel">
+        <div><div class="section-kicker">DEMO ADMIN TOOLS</div><h3>Add an announcement</h3><p>For demonstration only. This does not have real admin authentication.</p></div>
+        <form id="announcementForm" class="announcement-form">
+          <input id="announcementTitle" type="text" placeholder="Announcement title" required maxlength="100" aria-label="Announcement title">
+          <select id="announcementType" aria-label="Announcement type"><option>Temple Notice</option><option>Festival</option><option>Special Pooja</option><option>Timing Update</option></select>
+          <textarea id="announcementText" rows="2" placeholder="Write the announcement..." required maxlength="500" aria-label="Announcement details"></textarea>
+          <button class="btn btn-dark" type="submit">Add Announcement</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="saved-section section-wrap">
+      <div class="section-heading">
+        <div><div class="section-kicker">THIS BROWSER ONLY</div><h2>Saved demo requests</h2></div>
+        <button class="text-button" id="clearBookings">Clear saved requests</button>
+      </div>
+      <div id="savedBookings" class="saved-bookings"></div>
+      <p class="fine-print">Do not enter sensitive personal information. Browser storage is not a secure database.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><span class="brand-icon">ॐ</span><div><strong>DeviConnect</strong><p>Kottekave Bhagavathy Temple, Karimpuzha</p></div></div>
+    <p class="footer-note">A student frontend demonstration · Not an official temple booking service</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
